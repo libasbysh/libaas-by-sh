@@ -772,10 +772,59 @@ html[data-theme="dark"] .page-editorial-copy .kicker{color:#d0ae80}
 @media(max-width:760px){.lm .shop-categories .cats{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px;gap:1.5rem 1.2rem}.lm .shop-categories .cc{width:min(100%,130px)}.page-editorial{grid-template-columns:1fr;width:92%;margin-top:1rem}.page-editorial-photo{order:0;min-height:0;aspect-ratio:1.35}.page-editorial-copy{order:1;padding:1.5rem 1.25rem 1.8rem}.page-editorial-copy h1{font-size:clamp(2.5rem,10vw,3.75rem)}.page-editorial-crumb{margin-bottom:1rem}.page-editorial-lead{margin:.75rem 0 1rem}.about-values{grid-template-columns:1fr;gap:.75rem}.about-story-cta{flex-wrap:wrap}.contact-layout{grid-template-columns:1fr;gap:1rem}.contact-form-row{grid-template-columns:1fr;gap:0}}
 @media(max-width:380px){.lm .shop-categories .cc{width:min(100%,108px)}.lm .shop-categories .cat b{font-size:1.12rem}}
 </style>
-</head>
+<style id="navbar-fix">
+/* Premium navbar: links visible on desktop/tablet, drawer only on phones */
+header{box-shadow:0 10px 30px rgba(46,32,18,.06)}
+.nav{max-width:1440px;margin-inline:auto;padding-inline:clamp(14px,2.4vw,34px);width:100%;box-sizing:border-box}
+.frame.nav{width:100%}
+header #menu{display:none;align-items:center;gap:.5rem;font-size:.92rem;letter-spacing:.04em}
+header #menu .burger{display:inline-flex;flex-direction:column;gap:4px}
+header #menu .burger i{display:block;width:19px;height:2px;background:currentColor;border-radius:2px}
+header #nav-links{display:flex;position:static;background:transparent;padding:0;border:0;box-shadow:none;flex-wrap:nowrap;gap:clamp(.55rem,1.35vw,1.45rem)}
+header #nav-links a{position:relative;padding:.45rem 0;font-size:.92rem;letter-spacing:.015em}
+header #nav-links a:after{content:"";position:absolute;left:0;right:100%;bottom:.18rem;height:2px;background:#a87c2a;transition:right .25s ease}
+header #nav-links a:hover:after{right:0}
+.actions{gap:clamp(.1rem,.7vw,.65rem)}
+.actions svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.actions a,.actions button[data-open]{display:inline-grid;place-items:center;min-width:40px;min-height:42px;border-radius:50%}
+.actions a:hover,.actions button[data-open]:hover{background:#efe5d3}
+.actions button[data-open=bag]{display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;padding:.42rem .8rem;border:1px solid #d8c6a8;background:#fbf7ee;font-size:.92rem}
+@media(max-width:1240px){
+ .brand{font-size:1.16rem}.nav-logo{width:46px}
+ header #nav-links{gap:.85rem}header #nav-links a{font-size:.86rem}header #nav-links small{display:none}
+}
+@media(max-width:1080px){
+ .brand small{display:none}.brand{font-size:1.08rem}
+ header #nav-links{gap:.68rem}header #nav-links a{font-size:.82rem}
+ .actions a[href="#/account"]{display:none}
+ #theme-toggle{width:38px;height:38px}
+}
+@media(max-width:920px){
+ header #menu{display:inline-flex}
+ .nav{min-height:68px;gap:.4rem}
+ .brand{margin-inline:auto;font-size:1.12rem}
+ .nav-logo{width:44px}
+ header #nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fbf7ee;padding:.6rem 5% 1rem;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;box-shadow:0 24px 34px rgba(46,32,18,.12)}
+ header #nav-links.open{display:flex}
+ header #nav-links a{padding:.78rem .2rem;font-size:1rem;border-bottom:1px solid #eadfcd}
+ header #nav-links a:last-child{border-bottom:0}
+ header #nav-links small{display:inline-block;margin-left:.35rem}
+ header #nav-links .mobile-account{display:block}
+ .actions button[data-open=wishlist]{display:none}
+}
+@media(max-width:560px){
+ header #menu{font-size:0;gap:0;padding:.4rem}
+ .brand{font-size:1.02rem;gap:.45rem}
+ .brand small{display:block;font-size:.44rem}
+ .nav-logo{width:40px}
+ #theme-toggle{display:none}
+ .actions button[data-open=bag]{padding:.36rem .62rem;font-size:.86rem}
+ .actions a,.actions button[data-open]{min-width:36px}
+}
+</style></head>
 <body><a class="skip" href="#content">Skip to content</a><div class="intro" hidden id="intro"><span class="official-logo intro-logo" role="img" aria-label="Libaas By SH official logo"></span><button data-skip>Skip intro</button></div>
 <div class="announcement">FASHION TRENDS <span>BY LIBAAS BY SH</span></div>
-<header><div class="nav frame"><button id="menu" aria-expanded="false" aria-controls="nav-links">Menu</button><a class="brand" href="#/"> <span class="official-logo nav-logo" aria-hidden="true"></span><span>Libaas By Sh<small>BY SHOAIB HASSAN</small></span></a><nav id="nav-links" aria-label="Main navigation"><a href="#/">Home</a><a href="#/shop">Abayas</a><a href="#/studio">Studio</a><a href="#/collection/men">Men <small>Soon</small></a><a href="#/collection/women">Women <small>Soon</small></a><a href="#/collection/perfumes">Perfumes <small>Soon</small></a><a href="#/about">About Us</a><a href="#/contact">Contact Us</a><a class="mobile-account" href="#/account">My Account</a></nav><div class="actions"><button id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button><button data-open="search" aria-label="Search">⌕</button><a href="#/account" aria-label="Account">♙</a><button data-open="wishlist" aria-label="Wishlist">♡</button><button data-open="bag" aria-label="Shopping bag">Bag <span id="count">0</span></button></div></div></header>
+<header><div class="nav frame"><button id="menu" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button><a class="brand" href="#/"> <span class="official-logo nav-logo" aria-hidden="true"></span><span>Libaas By Sh<small>BY SHOAIB HASSAN</small></span></a><nav id="nav-links" aria-label="Main navigation"><a href="#/">Home</a><a href="#/shop">Abayas</a><a href="#/studio">Studio</a><a href="#/collection/men">Men <small>Soon</small></a><a href="#/collection/women">Women <small>Soon</small></a><a href="#/collection/perfumes">Perfumes <small>Soon</small></a><a href="#/about">About Us</a><a href="#/contact">Contact Us</a><a class="mobile-account" href="#/account">My Account</a></nav><div class="actions"><button id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button><button data-open="search" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><a href="#/account" aria-label="Account" title="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.4 4.1-5 7.5-5s6.1 1.6 7.5 5"/></svg></a><button data-open="wishlist" aria-label="Wishlist" title="Wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3C6.4 16.6 3.2 13.4 3.2 9.6 3.2 6.8 5.3 4.8 7.8 4.8c1.7 0 3.3.9 4.2 2.3.9-1.4 2.5-2.3 4.2-2.3 2.5 0 4.6 2 4.6 4.8 0 3.8-3.2 7-8.8 10.7Z"/></svg></button><button data-open="bag" aria-label="Shopping bag">Bag <span id="count">0</span></button></div></div></header>
 <main id="content" tabindex="-1" aria-busy="true"></main>
 <footer><div class="frame footer-main"><div class="fb"><a class="flogo footer-brand" href="#/" aria-label="Libaas By Sh — Home"><span class="official-logo footer-logo" aria-hidden="true"></span><span>Libaas By Sh<small>BY SHOAIB HASSAN</small></span></a><p>Fashion beyond trends. Modest, considered abayas in five signature shades.</p><div class="soc"><a href="#/contact" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a><a href="#/contact" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9h3V5h-3a4 4 0 00-4 4v2H7v4h3v6h4v-6h3l1-4h-4V9z"/></svg></a><a href="#/contact" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 11-3.5-3.5M14 3c.3 2.6 2 4.4 5 4.6"/></svg></a><a href="#/contact" aria-label="Pinterest" title="Pinterest"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10.5 20l2-8M9 11.5c0-2 1.5-3 3-3s3 1 3 2.6c0 2-1.2 3.4-2.700 3.400-1.200 0-1.800-.9-1.800-1.700"/></svg></a><a href="#/contact" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3.500"/><path d="M10.500 9.500l4 2.500-4 2.500z"/></svg></a></div></div><div><h3>Quick Links</h3><a href="#/">Home</a><a href="#/shop">Shop Abayas</a><a href="#/studio">Studio</a><a href="#/about">About Us</a><a href="#/contact">Contact</a></div><div><h3>Customer Care</h3><a href="#/policy/shipping">Shipping</a><a href="#/policy/returns">Returns</a><a href="#/policy/privacy">Privacy</a><a href="#/contact">Contact Us</a></div><div><h3>Newsletter</h3><p>Join our community for new shades, collections and stories.</p><div class="nl"><input type="email" placeholder="Enter your email address" aria-label="Email address"><button data-notify="newsletter" aria-label="Notify me">→</button></div></div></div><div class="frame footer-bottom"><span class="footer-copyright">© <span id="year"></span> Libaas By Sh. All rights reserved.</span><span class="footer-privacy"><a href="#/policy/privacy" style="display:inline">Privacy Policy</a></span><a class="footer-credit" href="https://webnextonline.com/" target="_blank" rel="noopener noreferrer">By <strong>WebNextOnline</strong> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/></svg></a></div></footer>
 <dialog id="drawer" aria-labelledby="panel-title"><div class="panel-head"><h2 id="panel-title"></h2><button class="close" aria-label="Close dialog">×</button></div><div id="panel-body"></div></dialog><div id="toast" role="status" aria-live="polite"></div><script>
