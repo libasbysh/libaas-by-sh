@@ -892,10 +892,10 @@ const embeddedMedia=Object.freeze({"beige-detail.webp":"data:image/webp;base64,U
 'use strict';
 const colors=[
  ['black','Classic Black','#221d1d','Noor','Delicate embroidered cuffs on a flowing black silhouette.','Embroidered|Occasion Wear',12999,16999],
- ['beige','Elegant Beige','#c5ac90','Sahra','Soft sand tones and clean tailoring, designed for easy layering.','Open Abayas|Everyday Wear',9499,12499],
- ['brown','Chic Brown','#725042','Cocoa','An understated cocoa tone with a graceful, uninterrupted line.','Closed Abayas|Everyday Wear',8999,11999],
+ ['beige','Elegant Beige','#c5ac90','Sahra','Soft sand tones and clean tailoring, designed for easy layering.','Open Abayas|Everyday Wear',9499,9499],
+ ['brown','Chic Brown','#725042','Cocoa','An understated cocoa tone with a graceful, uninterrupted line.','Closed Abayas|Everyday Wear',8999,8999],
  ['pink','Pretty Pink','#be9095','Gul','A muted rose shade with a fluid fall and a refined finish.','Open Abayas|Occasion Wear',10999,14499],
- ['sage','Sage Green','#778774','Saba','A quiet green with a relaxed drape for everyday styling.','Closed Abayas|Classic',9999,13999]
+ ['sage','Sage Green','#778774','Saba','A quiet green with a relaxed drape for everyday styling.','Closed Abayas|Classic',9999,9999]
 ];
 const future={men:["Men’s Clothing","A considered wardrobe of clean lines, rich textures and timeless layers."],women:["Women’s Clothing","Refined embroidery, statement fabrics and effortless silhouettes."],perfumes:["Perfumes","An intimate fragrance collection, composed to linger."]};
 const filters=['All Abayas','Classic','Embroidered','Open Abayas','Closed Abayas','Everyday Wear','Occasion Wear'];
@@ -906,7 +906,7 @@ const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{retur
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const s={bag:read('libaas-bag',[]),wish:read('libaas-wish',[]),filter:'All Abayas',angle:'front',zoom:false,quantity:1,size:'',color:null};
 const get=k=>colors.find(c=>c[0]===k)||colors[0];
-const money=n=>'Rs '+n.toLocaleString('en-PK'); const priceOf=c=>money(c[6]); const priceHTML=c=>'<span class="price-now">'+money(c[6])+'</span> <s class="price-was">'+money(c[7])+'</s> <span class="price-off">Save '+Math.round((1-c[6]/c[7])*100)+'%</span>';
+const money=n=>'Rs '+n.toLocaleString('en-PK'); const priceOf=c=>money(c[6]); const priceHTML=c=>'<span class="price-now">'+money(c[6])+'</span>'+(c[7]>c[6]?' <s class="price-was">'+money(c[7])+'</s> <span class="price-off">Save '+Math.round((1-c[6]/c[7])*100)+'%</span>':'');
 const asset=(k,v='front')=>embeddedMedia[k+'-'+v+'.webp'];
 const pic=(k,v='front',cls='')=>'<img class="'+cls+'" loading="lazy" src="'+asset(k,v)+'" alt="'+safe(get(k)[1])+' abaya, '+v+' view">';
 const page=()=>location.hash.slice(2).split('/').filter(Boolean);
@@ -988,7 +988,7 @@ function switchWear(target,key,override){
   const form=$('#add'),label=$('#studio-selection'),note=$('#studio-stock');
   if(form){form.dataset.key=q.c?k:'';form.hidden=!q.c}
   if(label)label.textContent=q.c?q.c[3]+' Abaya · '+q.name:q.name;
-  if(note)note.textContent=q.c?priceOf(q.c)+' · was '+money(q.c[7]):'This rack shade is for preview only and cannot be added to the bag.';
+  if(note)note.textContent=q.c?priceOf(q.c)+(q.c[7]>q.c[6]?' · was '+money(q.c[7]):''):'This rack shade is for preview only and cannot be added to the bag.';
   if($('#studio-product'))$('#studio-product').href=q.c?pd(k):'#/shop';
   if($('#studio-wish')){
    $('#studio-wish').dataset.wish=q.c?k:'';
@@ -999,7 +999,7 @@ function switchWear(target,key,override){
 function fullStudio(k){
  const q=wearInfo(k),c=q.c;return header('The Abaya Studio','Studio','Pick any hanger to change the mannequin.')+
  '<section class="frame section wear-section">'+wearStage(q.key,'studio')+'</section>'+
- '<section class="frame wear-purchase" aria-label="Selected abaya options"><div><div class="kicker">Your selection</div><h3 id="studio-selection">'+(c?c[3]+' Abaya · '+q.name:q.name)+'</h3><p id="studio-stock">'+(c?priceOf(c)+' · was '+money(c[7]):'This rack shade is for preview only and cannot be added to the bag.')+'</p></div><form id="add" class="details-form" '+(c?'':'hidden')+' data-key="'+(c?q.key:'')+'"><label class="field">Length (inches)<select name="size" required><option value="">Select a length</option>'+sizes.map(n=>'<option>'+n+'</option>').join('')+'</select></label><label class="field">Quantity<input name="quantity" type="number" min="1" max="10" value="1" required></label><div class="buttons"><button type="submit" class="btn">Add to Bag</button><button type="button" class="outline" id="studio-wish" data-wish="'+(c?q.key:'')+'">'+(s.wish.includes(q.key)?'Saved to Wishlist':'Save to Wishlist')+'</button><a id="studio-product" class="outline" href="'+(c?pd(q.key):'#/shop')+'">Product gallery</a></div></form></section>';
+ '<section class="frame wear-purchase" aria-label="Selected abaya options"><div><div class="kicker">Your selection</div><h3 id="studio-selection">'+(c?c[3]+' Abaya · '+q.name:q.name)+'</h3><p id="studio-stock">'+(c?priceOf(c)+(c[7]>c[6]?' · was '+money(c[7]):''):'This rack shade is for preview only and cannot be added to the bag.')+'</p></div><form id="add" class="details-form" '+(c?'':'hidden')+' data-key="'+(c?q.key:'')+'"><label class="field">Length (inches)<select name="size" required><option value="">Select a length</option>'+sizes.map(n=>'<option>'+n+'</option>').join('')+'</select></label><label class="field">Quantity<input name="quantity" type="number" min="1" max="10" value="1" required></label><div class="buttons"><button type="submit" class="btn">Add to Bag</button><button type="button" class="outline" id="studio-wish" data-wish="'+(c?q.key:'')+'">'+(s.wish.includes(q.key)?'Saved to Wishlist':'Save to Wishlist')+'</button><a id="studio-product" class="outline" href="'+(c?pd(q.key):'#/shop')+'">Product gallery</a></div></form></section>';
 }
 const LM_IC={truck:'<path d="M2 6h11v9H2zM13 9h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/>',box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',headset:'<path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',users:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.6 6 5"/>',leaf:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l9-9"/>',heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/>',star:'<path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.4 20.3l1.2-6.3L3 9.6l6.3-.8z"/>'};
 const lmi=(n,z=30)=>'<svg viewBox="0 0 24 24" width="'+z+'" height="'+z+'" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+LM_IC[n]+'</svg>';
