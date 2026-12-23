@@ -842,6 +842,24 @@ footer .footer-privacy a{color:#d9c7a8!important}
 footer .footer-privacy a:hover{color:#f0cf92!important}
 footer .footer-bottom .footer-credit{color:#d9b989!important}
 footer .footer-bottom .footer-credit:hover{color:#f6dcab!important}
+</style><style id="abayas-hero-overlay">
+/* Abayas page: headline over the picture */
+.page-editorial--abayas{position:relative;display:block;min-height:clamp(480px,62vh,640px);background:#2b1d16}
+.page-editorial--abayas .page-editorial-photo{position:absolute;inset:0;min-height:0;aspect-ratio:auto}
+.page-editorial--abayas .page-editorial-photo img{object-position:center 8%}
+.page-editorial--abayas .page-editorial-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,14,9,.86) 0%,rgba(24,14,9,.68) 38%,rgba(24,14,9,.18) 68%,rgba(24,14,9,0) 100%),linear-gradient(0deg,rgba(24,14,9,.45),transparent 45%)}
+.page-editorial--abayas .page-editorial-copy{position:relative;z-index:2;background:transparent;color:#fff8ec;max-width:620px;min-height:inherit;justify-content:center;padding:clamp(2rem,5vw,4.5rem)}
+.page-editorial--abayas .page-editorial-crumb{color:#e8d5b8;background:transparent!important;box-shadow:none!important}
+.page-editorial--abayas .page-editorial-crumb a{color:#fff8ec}
+.page-editorial--abayas .page-editorial-copy .kicker{color:#e6c17e}
+.page-editorial--abayas .page-editorial-copy h1{color:#fff8ec;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.page-editorial--abayas .page-editorial-lead{color:#f3e7d3}
+@media(max-width:760px){
+ .page-editorial--abayas{min-height:540px}
+ .page-editorial--abayas .page-editorial-photo img{object-position:center 22%}
+ .page-editorial--abayas .page-editorial-photo:after{background:linear-gradient(0deg,rgba(24,14,9,.92) 0%,rgba(24,14,9,.62) 46%,rgba(24,14,9,.08) 78%)}
+ .page-editorial--abayas .page-editorial-copy{justify-content:flex-end;padding:1.6rem 1.35rem 2rem;max-width:none}
+}
 </style></head>
 <body><a class="skip" href="#content">Skip to content</a><div class="intro" hidden id="intro"><span class="official-logo intro-logo" role="img" aria-label="Libaas By SH official logo"></span><button data-skip>Skip intro</button></div>
 <div class="announcement">FASHION TRENDS <span>BY LIBAAS BY SH</span></div>
@@ -1027,7 +1045,7 @@ document.addEventListener('click',e=>{
  if(b.hasAttribute('data-pd-share')){if(navigator.share){navigator.share({title:document.title,url:location.href}).catch(()=>{});}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>toast('Product link copied')).catch(()=>dialog('Share product','<input readonly value="'+safe(location.href)+'" aria-label="Product link">'));}else dialog('Share product','<input readonly value="'+safe(location.href)+'" aria-label="Product link">');}
 });
 function pageEditorial(title,kicker,description,imageKey,alt,actions=''){
- return '<section class="frame page-editorial" aria-label="'+safe(title)+'"><div class="page-editorial-copy"><nav class="page-editorial-crumb" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">/</span><span aria-current="page">'+safe(title)+'</span></nav><p class="kicker">'+safe(kicker)+'</p><h1>'+safe(title)+'</h1><p class="page-editorial-lead">'+safe(description)+'</p>'+(actions?'<div class="buttons page-editorial-actions">'+actions+'</div>':'')+'</div><figure class="page-editorial-photo"><img src="'+embeddedMedia[imageKey+'.webp']+'" alt="'+safe(alt)+'" width="508" height="508" fetchpriority="high" decoding="async"></figure></section>';
+ return '<section class="frame page-editorial page-editorial--'+safe(imageKey)+'" aria-label="'+safe(title)+'"><div class="page-editorial-copy"><nav class="page-editorial-crumb" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">/</span><span aria-current="page">'+safe(title)+'</span></nav><p class="kicker">'+safe(kicker)+'</p><h1>'+safe(title)+'</h1><p class="page-editorial-lead">'+safe(description)+'</p>'+(actions?'<div class="buttons page-editorial-actions">'+actions+'</div>':'')+'</div><figure class="page-editorial-photo"><img src="'+embeddedMedia[imageKey+'.webp']+'" alt="'+safe(alt)+'" width="508" height="508" fetchpriority="high" decoding="async"></figure></section>';
 }
 function aboutPage(){
  return pageEditorial('About Us','LIBAAS BY SH · BY SHOAIB HASSAN','Fashion beyond trends. A house of modest elegance, considered layers and timeless shades.','about','Illustrative atelier scene with embroidered abaya fabric and artisan hands',btn('#/shop','Explore Abayas')+btn('#/contact','Contact Us','outline'))+
