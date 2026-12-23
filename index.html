@@ -862,6 +862,17 @@ footer .footer-bottom .footer-credit:hover{color:#f6dcab!important}
  .page-editorial .page-editorial-photo:after{background:linear-gradient(0deg,rgba(24,14,9,.92) 0%,rgba(24,14,9,.62) 46%,rgba(24,14,9,.08) 78%)}
  .page-editorial .page-editorial-copy{justify-content:flex-end;padding:1.6rem 1.35rem 2rem;max-width:none}
 }
+</style><style id="page-head-picture">
+/* Studio etc: picture hero, text centered, 1240 wide, same height */
+.page-head{position:relative;width:min(1240px,92%);margin:clamp(1rem,2vw,2rem) auto 0;min-height:clamp(480px,62vh,640px);display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:var(--store-radius);border:1px solid var(--line);background:#2b1d16;padding:0;box-shadow:var(--store-soft-shadow)}
+.page-head-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.page-head:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(24,14,9,.72) 0%,rgba(24,14,9,.55) 55%,rgba(24,14,9,.35) 100%)}
+.page-head .frame{position:relative;z-index:2;text-align:center;color:#fff8ec;padding:clamp(2rem,5vw,4rem);width:100%}
+.page-head .crumb{color:#e8d5b8}.page-head .crumb a{color:#fff8ec}
+.page-head .kicker{color:#e6c17e}
+.page-head h1{color:#fff8ec;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.page-head p{color:#f3e7d3;margin-inline:auto;max-width:52ch}
+@media(max-width:760px){.page-head{min-height:540px}.page-head-photo{object-position:center 12%}}
 </style></head>
 <body><a class="skip" href="#content">Skip to content</a><div class="intro" hidden id="intro"><span class="official-logo intro-logo" role="img" aria-label="Libaas By SH official logo"></span><button data-skip>Skip intro</button></div>
 <div class="announcement">FASHION TRENDS <span>BY LIBAAS BY SH</span></div>
@@ -890,7 +901,7 @@ const get=k=>colors.find(c=>c[0]===k)||colors[0];
 const asset=(k,v='front')=>embeddedMedia[k+'-'+v+'.webp'];
 const pic=(k,v='front',cls='')=>'<img class="'+cls+'" loading="lazy" src="'+asset(k,v)+'" alt="'+safe(get(k)[1])+' abaya, '+v+' view">';
 const page=()=>location.hash.slice(2).split('/').filter(Boolean);
-const header=(title,tag,sub)=>'<div class="page-head"><div class="frame"><div class="crumb"><a href="#/">Home</a> / '+safe(tag)+'</div><div class="kicker">Libaas By Sh</div><h1>'+safe(title)+'</h1>'+(sub?'<p>'+safe(sub)+'</p>':'')+'</div></div>';
+const header=(title,tag,sub)=>'<div class="page-head"><img class="page-head-photo" src="'+embeddedMedia['abayas.webp']+'" alt="" aria-hidden="true"><div class="frame"><div class="crumb"><a href="#/">Home</a> / '+safe(tag)+'</div><div class="kicker">Libaas By Sh</div><h1>'+safe(title)+'</h1>'+(sub?'<p>'+safe(sub)+'</p>':'')+'</div></div>';
 const btn=(href,label,cls='btn')=>'<a class="'+cls+'" href="'+href+'">'+label+'</a>';
 const studio=k=>'#/studio/'+k;
 const pd=k=>'#/product/'+k;
