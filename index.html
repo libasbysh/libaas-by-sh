@@ -1026,6 +1026,19 @@ html[data-theme="dark"] .lm .fp-card.is-center{border-color:#6d5638}
 .wear-home .wear-room .wear-pin b{display:none}
 .wear-home .closeup .sh-front{display:none}
 @media(prefers-reduced-motion:reduce){.sh-front{transition:none}}
+</style><style>
+.wideSH{position:relative;isolation:isolate;border-radius:var(--store-radius);background:linear-gradient(119deg,#fff7e988 19%,transparent 19.2% 66%,#fff4d84a 66.3% 77%,transparent 77.3%),radial-gradient(ellipse at top,#fff5db,#d3b99c 85%);padding:3.7% 4% 2%;box-shadow:inset 0 -2vw 4vw #785b4222}
+.barSH{position:relative;display:flex;align-items:flex-start;container-type:inline-size}
+.barSH:before{content:"";position:absolute;left:-2%;right:-2%;top:3%;height:5px;border-radius:9px;background:linear-gradient(#7c5934,#ffedbc 40%,#73502b);box-shadow:0 6px 7px #32210d42}
+.pieceSH{position:relative;flex:1;min-width:0;transition:flex .32s}
+.pieceSH svg{display:block;width:100%;height:31cqw;overflow:visible;transform-origin:50% 3%;filter:drop-shadow(4px 7px 5px #37201050);transition:transform .35s}
+.pieceSH span{position:absolute;top:32%;left:50%;transform:translate(-50%,8px);padding:9px 14px;border-radius:7px;background:#fffbf1;color:#382517;font:12px system-ui;text-align:center;box-shadow:0 6px 20px #20130940;opacity:0;pointer-events:none;white-space:nowrap;transition:.2s}
+.pieceSH b{display:block;font:600 18px var(--serif);margin-top:3px}
+.pieceSH:is(:hover,:focus-visible,.peek){flex:1.28;z-index:3}
+.pieceSH:is(:hover,:focus-visible,.peek) svg{transform:scale(1.065) rotate(-2deg)}
+.pieceSH:is(:hover,:focus-visible,.peek) span{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.barSH{display:grid;grid-template-columns:repeat(6,1fr);row-gap:4cqw}.barSH:after{content:'';position:absolute;top:53%;left:-2%;right:-2%;height:3px;background:#937048;z-index:-1}.pieceSH svg{height:54cqw}.pieceSH:nth-child(6n+1) span{margin-left:28px}.pieceSH:nth-child(6n),.pieceSH:last-child span{margin-right:0}.pieceSH:nth-child(6n) span{margin-left:-28px}.barSH:before{top:1.5%;height:3px;z-index:-1}}
+@media(prefers-reduced-motion:reduce){.pieceSH,.pieceSH *{transition:none!important}}
 </style></head>
 <body><a class="skip" href="#content">Skip to content</a><div class="intro" hidden id="intro"><span class="official-logo intro-logo" role="img" aria-label="Libaas By SH official logo"></span><button data-skip>Skip intro</button></div>
 <div class="announcement">FASHION TRENDS <span>BY LIBAAS BY SH</span></div>
@@ -1229,10 +1242,19 @@ function editorialHero(){
  return '<section class="fashion-hero fashion-hero-banner layered-fashion-hero" aria-labelledby="fashion-hero-title"><h1 id="fashion-hero-title" class="fashion-sr-title">Libaas by SH — Fashion Beyond Trends</h1><div class="fashion-hero-inner"><figure class="fashion-hero-photo layered-hero-stage" data-hero-stage data-enter="waiting"><img class="fashion-hero-backdrop" src="'+heroBackdrop+'" alt="" width="1672" height="941" fetchpriority="high" decoding="async"><div class="hero-wordmark" aria-hidden="true"><span>LIBAAS</span><span>BY SH</span></div><img class="fashion-hero-model" src="'+heroModel+'" alt="Libaas by SH editorial campaign model in a chocolate abaya with black hijab" width="1063" height="1480" fetchpriority="high" decoding="async"></figure><div class="fashion-hero-actions"><a class="btn fashion-shop" href="#/shop">Shop Abayas <span aria-hidden="true">↗</span></a><a class="fashion-story" href="#/about">Our story <span aria-hidden="true">↗</span></a></div></div></section>';
 }
 function aboutShowroom(){
- // The former home hero is kept intact as an interactive section, with a section-level heading.
- const stage=wearStage(s.color||'black','home').replace('<h1 class="fashion-title">Fashion Trends <span>by Libaas by SH</span></h1>','<h2 class="fashion-title">Discover the Abaya Studio.</h2>').replace('<p class="kicker">The Abaya Collection</p>','<p class="kicker">The Libaas experience</p>');
- return '<div class="hero-runway about-showroom" data-showroom>'+stage+'</div>';
+ const template=floatingAbaya(),defs=template.split('<defs>')[1].split('</defs>')[0],body=template.split('</defs>')[1].split('</svg>')[0];
+ const keys=[...rackOrder,'pink','sage'];
+ return `<section class="wideSH" aria-label="Abaya rail" id="abaya-rail"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${defs}${wearFilters()}</defs></svg><div class="barSH">${keys.map(key=>{
+ const q=wearInfo(key),rate=q.c?priceOf(q.c):'Preview only';
+ return `<a class="pieceSH" href="${studio(key)}" aria-label="${q.name}, ${rate}"><svg viewBox="452 175 220 730" aria-hidden="true">${body.replace('class="sh-fabric"','class="sh-fabric" filter="'+(key==='black'?'none':'url(#tint-'+key+')')+'"')}</svg><span>${q.name}<b>${rate}</b></span></a>`
+ }).join('')}</div></section>`
 }
+document.addEventListener('click',e=>{
+ const item=e.target.closest?.('.pieceSH');
+ if(item&&matchMedia('(hover:none)').matches&&!item.classList.contains('peek'))e.preventDefault();
+ document.querySelectorAll('.pieceSH.peek').forEach(x=>x.classList.remove('peek'));
+ if(item)item.classList.add('peek')
+});
 function aboutHome(){
  return '<section class="home-block frame brand-about" id="about-libaas" aria-labelledby="about-libaas-title"><div class="brand-about-head"><p class="kicker">OUR STORY</p><h2 id="about-libaas-title">About Libaas by SH</h2><p>By Shoaib Hassan. Libaas begins with abayas: considered layers, timeless shades and a quiet attention to detail.</p><a class="fashion-story" href="#/about">Discover our story <span aria-hidden="true">↗</span></a></div>'+aboutShowroom()+'</section>';
 }
